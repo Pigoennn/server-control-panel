@@ -42,6 +42,9 @@ services:
       # --- Memory: shrink both numbers for the 8GB laptop -------------------
       # Java heap. A 359-mod pack may need more; watch the first boot.
       MEMORY: 6G
+      # Fewer loaded and ticking chunks: less RAM and CPU per player.
+      SIMULATION_DISTANCE: 6
+      VIEW_DISTANCE: 8
 
       # --- Who can join ----------------------------------------------------
       # Whitelist on: the playit address is public. Ops add friends in-game
