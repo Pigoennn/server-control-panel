@@ -22,13 +22,13 @@ Each step says where to run it: **dev** (the repo on your PC) or **server** (`ss
 
 **server.**
 
-| What | Command |
-| --- | --- |
-| A game server booting, live | `docker logs -f --tail 50 minecraft-create` |
-| Is it up yet? | `docker inspect -f '{{.State.Health.Status}}' minecraft-create` |
-| The Discord bot and the API, live | `journalctl -u panel-bot -u panel-api -f` |
-| The playit tunnel | `docker logs --tail 50 playit` |
-| What's running at all | `docker ps --format '{{.Names}} {{.Status}}'` |
+| What                              | Command                                                         |
+| --------------------------------- | --------------------------------------------------------------- |
+| A game server booting, live       | `docker logs -f --tail 50 minecraft-create`                     |
+| Is it up yet?                     | `docker inspect -f '{{.State.Health.Status}}' minecraft-create` |
+| The Discord bot and the API, live | `journalctl -u panel-bot -u panel-api -f`                       |
+| The playit tunnel                 | `docker logs --tail 50 playit`                                  |
+| What's running at all             | `docker ps --format '{{.Names}} {{.Status}}'`                   |
 
 `-f` follows the log as it's written. **Ctrl-C** stops following, not the server.
 
@@ -64,10 +64,10 @@ For one extra mod, list it in the compose file. You don't need to touch the zip.
 
 **1. dev.** In `deploy/minecraft-create/compose.yaml`, under `environment:` (next to `CF_EXCLUDE_MODS`), add or edit:
 ```yaml
-      # Mods added on top of the pack: CurseForge slugs, space separated.
-      # The slug is the last part of the mod's URL:
-      # curseforge.com/minecraft/mc-mods/<slug>
-      CURSEFORGE_FILES: "jei appleskin"
+      # Mods added on top of the pack: CurseForge slugs, comma separated
+      # (spaces don't split the list). The slug is the last part of the
+      # mod's URL: curseforge.com/minecraft/mc-mods/<slug>
+      CURSEFORGE_FILES: "jei,appleskin"
 ```
 - **Pin a version:** write `slug:fileID`, for example `jei:4593548`. The file ID is the number at the end of the mod's file page URL.
 - **Remove a mod:** delete it from the list. It's uninstalled on the next start.
