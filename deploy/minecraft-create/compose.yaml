@@ -46,6 +46,9 @@ services:
       SIMULATION_DISTANCE: 6
       VIEW_DISTANCE: 8
 
+      # --- EXTRA RULES ---
+      ALLOW_FLIGHT: "TRUE"
+
       # --- Who can join ----------------------------------------------------
       # Whitelist on: the playit address is public. Ops add friends in-game
       # with `/whitelist add <name>`. MERGE keeps those additions across
